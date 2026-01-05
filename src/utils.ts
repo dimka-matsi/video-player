@@ -7,7 +7,7 @@ export function getExtension(url: string): VideoFormat | undefined {
     if (idx === -1) return undefined;
     const ext = pathname.substring(idx + 1).toLowerCase();
 
-    // проверяем, входит ли расширение в список допустимых
+    // checking formats for validity
     if (Object.values(VideoFormats).includes(ext as VideoFormat)) {
       return ext as VideoFormat;
     }
