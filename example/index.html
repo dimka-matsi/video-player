@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Video Player</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f8f9fa;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      select {
+        padding: 8px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 20px;
+      }
+      video {
+        border: 2px solid #444;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <select id="sourceSelect">
+      <option value="">-- Select video --</option>
+      <option value="https://media.w3.org/2010/05/sintel/trailer.mp4">
+        MP4
+      </option>
+      <option
+        value="https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8"
+      >
+        HLS
+      </option>
+      <option
+        value="https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd"
+      >
+        DASH
+      </option>
+    </select>
+
+    <video id="video" width="640" height="360" controls muted></video>
+
+    <!-- libs for HLS & DASH -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
+
+    <!-- entered file -->
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>
